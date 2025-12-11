@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Forest Campsite Resort</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }   
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+         /* ===== WATER RIPPLE CANVAS - ADD THIS ===== */
+        #rippleCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: rgba(255, 255, 255, 0.993);
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .nav-menu a:hover {
+            color: #4CAF50;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 280px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            top: 100%;
+            left: 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-content a {
+            color: #333;
+            padding: 12px 20px;
+            display: block;
+            transition: background 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background: #f1f1f1;
+            color: #37c732;
+        }
+
+        /* Hamburger Menu (Mobile) */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        /* Hero Section */
+       
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url('https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/475954322_635951488826860_4300811125036663555_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGUHmuJo4-2t9bbno4GpOzjX8F6iB447RVfwXqIHjjtFXoTCt7_mQLxVz4IGyKk7cVwzu7Ott_hYubh5u_BWf1V&_nc_ohc=9UKun3T_S4AQ7kNvwEeMs9k&_nc_oc=Adl7lT_30TQlRdPvt3oenoltsarU0LeZ_rCTCUH0M5TWpvQGDCJN9ykcQPYVAmvqsVU&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=ZdIEz6f_5E8Om3UhJpcn1g&oh=00_AfnB6GCKagw8MMvYdYJPll9QylyYbgkfLvnojiGSMKiUQg&oe=693EC66A') center/cover no-repeat;
+            /* TO USE YOUR OWN IMAGE: Change to url('images/hero-bg.jpg') */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #3bdf56;
+        }
+
+        .about-content > p {
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .info-box {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .info-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0cca55;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-box .icon {
+            font-size: 1.5rem;
+        }
+
+        .info-box p {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+
+        .address {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .map-link,
+        .link {
+            color: #0da849;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .map-link:hover,
+        .link:hover {
+            color: #0ebe43;
+            text-decoration: underline;
+        }
+
+        .about-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-image img {
+            max-width: 200%;
+            height: 500px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Amenities Section */
+        .amenities-section {
+            background: #f8f9fa;
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: #13ad46;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #17b82d;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .amenity-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .amenity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .amenity-icon {
+            width: 80px;
+            height: 80px;
+            background: #17d130;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .amenity-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #1bdb5b;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .amenity-card p {
+            color: #39d84e;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        
+        .booking-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                        url('https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/473444081_1016136016998564_4048837863915020505_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeH01rvWUi2d2j-DufVNuyCLU7jK6v6gEwBTuMrq_qATANHcSIIRHntkhVE-05QUBSY2qvv3AMoo7OLiZuyji-wN&_nc_ohc=RW3ZO3yZKsgQ7kNvwG5BMAX&_nc_oc=Adn-LBcgrO8-Wl3QrDhEO1_vw0OR363YLXcL4jeGb_ZOdBs35S-qzVQXZBvo0WCQ6lo&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=sjggDxn-RB9DKPZ39EypqQ&oh=00_Afl7ICK5ZVJ49m7nQVhdjAhuZl2YGqwFALQtzieyEODVew&oe=693EC7FF') center/cover no-repeat fixed;
+            padding: 6rem 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .booking-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .booking-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .booking-form {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .booking-form label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .booking-form input[type="date"] {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            width: 300px;
+            outline: none;
+        }
+
+        .search-button {
+            padding: 15px 40px;
+            background: #26dd6c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .search-button:hover {
+            background: #1bca41;
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 5rem 0;
+            background: white;
+        }
+
+        .gallery-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #28d331;
+            color: #28da40;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #2ed151;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item.hide {
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            background: #37cc32;
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-link {
+            color: #23da13;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-link:hover {
+            color: #1abc35;
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .amenities-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 60px;
+                flex-direction: column;
+                background: rgba(0, 0, 0, 0.95);
+                width: 100%;
+                text-align: center;
+                transition: left 0.3s;
+                padding: 2rem 0;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-menu li {
+                padding: 1rem 0;
+                width: 100%;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: none;
+                width: 100%;
+            }
+
+            .dropdown.active .dropdown-content {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .booking-form {
+                flex-direction: column;
+            }
+
+            .booking-form input[type="date"] {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        
+    </style>
+</head>
+<body>
+    <canvas id="rippleCanvas"></canvas>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="Secret Forest Logo">
+            <span>SECRETFOREST</span>
+        </div>  
+        <ul class="nav-menu">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#about">ABOUT US</a></li>
+            <li class="dropdown">
+    <a href="#infinit">INFINIT GROUP</a>
+    <div class="dropdown-content">
+        <a href="https://www.infinitwebsolutions.com" target="_blank">Infinit Solutions</a>
+        <a href="https://www.infinitlms.com" target="_blank">Infinit LMS</a>
+        <a href="https://example.com/infinit-pos" target="_blank">Infinit POS</a>
+        <a href="https://example.com/engage-digital" target="_blank">Engage Digital Gaming and Entertainment Co.</a>
+            </li>
+            <li><a href="#amenities">AMENITIES</a></li>
+            <li><a href="#booking">BOOKING</a></li>
+            <li><a href="#gallery">IMAGE GALLERY</a></li>
+            <div class="dropdown">
+        <a href="https://secretforestph.com/pos/login" target="_blank">LOGIN</a>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>SECRET FOREST CAMPSITE RESORT</h1>
+            <p>"Escape the Ordinary, Embrace Adventure"</p>
+            <a href="#about" class="cta-button">UNCOVER OUR SECRET!</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>About Us</h2>
+                    <p>Trade the city's hustle for nature's quiet embrace. Secret Forest offers a perfect place for deep relaxation and meditation, where you can breathe in the crisp mountain air. We welcome outdoor lovers with cozy overnight accommodations and pristine camping grounds.</p>
+                    
+                    <div class="info-box location-info">
+                        <h3><span class="icon">📍</span> LOCATION</h3>
+                        <p>Secret Forest is located right at the heart of Sinuda Eco-Tourism. We are just 15 minutes away from Davao-Bukidnon quarantine checkpoint (if from Davao City).</p>
+                        <p class="address">Brgy. Sinuda, Municipality of Kitaotao, Bukidnon.</p>
+                        <a href="#" class="map-link">See Google Map Location</a>
+                    </div>
+                    
+                    <div class="info-box contact-info">
+                        <h3><span class="icon">📞</span> CONTACT</h3>
+                        <p>Visit our <a href="#" class="link">Facebook page</a>.</p>
+                        <p>Or call <strong>(+63) 9543918099</strong></p>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="logo.png" alt="Secret Forest Logo">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities-->
+    <section id="amenities" class="amenities-section">
+        <div class="container">
+            <h2 class="section-title">AMENITIES</h2>
+            <p class="section-subtitle">Enjoy nature and other activities!</p>
+            
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="amenity-icon">🏡</div>
+                    <h3>A-HOUSES WITH EXCLUSIVE MINI POOL</h3>
+                    <p>Rent overnight one of our A-frame houses with exclusive mini pool good for four persons.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">⛺</div>
+                    <h3>CAMPING GROUNDS</h3>
+                    <p>Do you enjoy the great outdoors? Pitch a tent on our camping grounds and enjoy the majestic mountainous view.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">🍃</div>
+                    <h3>COOL BREEZE AND FOGGY WEATHER</h3>
+                    <p>Enjoy the cool breeze of the mountains and foggy weather during the night until morning.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">🧗‍♀️</div>
+                    <h3>UP/DOWN HILL NATURE TRAIL</h3>
+                    <p>Hike both downhill and uphill following our nature trail which is part of our exclusive 5-hectare property.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">🏞️</div>
+                    <h3>CREEK TRAIL</h3>
+                    <p>Our entire campsite is surrounded on three sides by rivers and creeks. Follow the shallow river, safe enough for families to enjoy.</p>
+                </div>
+                
+                <div class="amenity-card">
+                    <div class="amenity-icon">🌄</div>
+                    <h3>MOUNTAIN AND FOREST SCENERY</h3>
+                    <p>Surrounded by mountains and forest, you will find yourself completely at peace with nature.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!--GALLERY-->
+<section id="gallery" class="gallery-section" style="padding:70px 40px;">
+    <div class="container">
+        <h2 class="section-title">PHOTO GALLERY</h2>
+        <p class="section-subtitle">Enjoy nature at the Secret Forest Campsite Resort.</p>
+
+        <div class="gallery-filters">
+            <button class="filter-btn active" data-filter="all">ALL</button>
+            <button class="filter-btn" data-filter="ahouse">A-HOUSE</button>
+            <button class="filter-btn" data-filter="small-hut">SMALL HUT</button>
+            <button class="filter-btn" data-filter="big-hut">BIG HUT</button>
+            <button class="filter-btn" data-filter="camp">CAMP GROUNDS</button>
+            <button class="filter-btn" data-filter="drone">DRONE SHOTS</button>
+            <button class="filter-btn" data-filter="amenities">AMENITIES</button>
+            <button class="filter-btn" data-filter="falls">SECRET FALLS</button>
+        </div>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item" data-category="ahouse">
+                <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/481672834_653978713690804_839031473659025688_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEKLK7DkJssqPLCyjfi2DiTE4tdjjimrN8Ti12OOKas34a2vnazCZ1QqF4seMCgIPwpRG-fu5nF8y_aZHsc1hSa&_nc_ohc=BTLeotn0AjwQ7kNvwH0qlDb&_nc_oc=AdnOerRbHT212-2_-_iuVYyKTCbblIKEcFjQQYaC5A4HQI4A32xmBZRQT_1fimtyQqY&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=jwxyH0fU-RhZOhh-oEwUWg&oh=00_Afk5f2sVM7Qe6Uo33r8SwI_gDbt8TNGRqphlH1Th0nUT7g&oe=693EBF96">
+            </div>
+
+            <div class="gallery-item" data-category="ahouse">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481162949_653978750357467_9207727624890716357_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGibOt4_Gw4_upufKpF9ggpJ-005bB1vb4n7TTlsHW9vogVdWXnsTHZ73c_Srm5OlbexKqAcIDGB0fWntXU6gIs&_nc_ohc=YEhJ7UHN3VYQ7kNvwGCHv6m&_nc_oc=AdnEmMvOHnxV-O5QdwCDmWJ9SjNm5saWKHW7ChsvnU0vV5mg1_MXx-GD4OqNKhbGi4A&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=CgeiuThg1pUpM0CRXgS7YA&oh=00_AfmFiv1EJyzCq1WKhnx9cfwn1wLOgaqm9JcsZ_sox2lhpA&oe=693E900D">
+            </div>
+
+            <div class="gallery-item" data-category="small-hut">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481698163_653978657024143_928764188514862107_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGkrKfFvT_Jx6F18hfnFdmMwzPcBzhDxDzDM9wHOEPEPD5-f-iq42Nh8VtbUMmmCPktUzCzmAhHuy4-7LUkctpD&_nc_ohc=XTtG75vgCFsQ7kNvwG57e0M&_nc_oc=AdkYmcu2A4En_nRrcDv1Sh_00QNkJtw-8P3P-EPDlumuE7Vov0RB1rPiASNNWmhE5lo&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=iJ6rkeQ8oOIhkqPTUrcVBw&oh=00_AfkzgvbSq-4SdN1hjHKOshEyR-7MxdThGPJX5jP5Zf74PQ&oe=693EAA53">
+            </div>
+
+            <div class="gallery-item" data-category="small-hut">
+                <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/476389801_636224328799576_6902457733432969197_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=127cfc&_nc_eui2=AeFZJMe4uIxTJbEUQMSkiWLr1ggThvkwupfWCBOG-TC6l4E9I5u3eQet1rF7FmEYdn5KwZ0ksfT3mq0h_z6A5hqS&_nc_ohc=OhPJwGjJ-eAQ7kNvwHGx0d0&_nc_oc=AdnGRGNly25hkb_GIKuTkDR2bCSyYN2qbG8MVIPbs4SFrG8xYPIBfCP1WkK1ZtSEBgY&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=pc9Yh4eDwHeugrryN1iNgw&oh=00_AfmA1qbkMZUvHL9wjlN3_YdAGSA7I08g3ThqjLWgpLzMTQ&oe=693EB4F1">
+            </div>
+
+            <div class="gallery-item" data-category="big-hut">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/476290585_635456992209643_8898801892709717692_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGg3dLcKX-Zb8qnz5AQUS7JYSe0pwQ93sJhJ7SnBD3ewo5sYALT-bFvl1Fac0rknhWyYL6aDOUfTAp1oAzfV4fO&_nc_ohc=0jmweCeyvk4Q7kNvwHoBUb3&_nc_oc=AdnEd4B4s2mjcE87MAmZ8CzaSEiPuPWF5ddFu7xKOaHVL7_ZStVNeI1VhDQ3dOwk0qY&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=B93jJhKdWE7iSK9OM8yRCg&oh=00_AfkdwlgoTuII2alpOL1dEPgZql1Da7itrThPpTEroyi6uQ&oe=693E9898">
+            </div>
+
+            <div class="gallery-item" data-category="big-hut">
+                <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/481293780_653978953690780_6294992628582370913_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGKWGpdSZCPB3WgCoy-QIq2Ju92iZDHXccm73aJkMddx-dv1BGYHQkFnP57Gt0HtkPkRWFdyGZJyCrJXDcMGGGG&_nc_ohc=rPg7FxjONvkQ7kNvwHlffDd&_nc_oc=AdmH7MAX7pW_8fw03TxN6HFYjvJxsAh8LmUce3d9KSHykk9zc0q_ndbQzQ4lcrhxlKU&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=FXpcJN2ZgWlRK7Z3QBscuw&oh=00_Afms3-A5FnqJ8YCaDfoWhMCr6tggwqFKSUx1IQFmsQNFnQ&oe=693EC56F">
+            </div>
+
+            <div class="gallery-item" data-category="camp">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/480652595_644772444611431_6541423071829414092_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF2GjeZ40RmgW02RD-R389yTJBX_mGfvNtMkFf-YZ-8294UINuNcfh0GcvIv-F_1IjhWp1j9X9hs0sFC1zU_-ZW&_nc_ohc=MbQmSSmflSYQ7kNvwE1_b0W&_nc_oc=AdnmLumLXQs3I4zkAwz3gGxKVvG3JGea3MCzr2OTz55mm_jS2VhnpU7WqPh-FqjkWtQ&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=ZE6cns_S-0GKoE0M4jFx8w&oh=00_AfnYdGBbgt02ZMuMg6Vn5dFayOeVocZk7uH-vFXx0JSi7w&oe=693E9041">
+            </div>
+
+            <div class="gallery-item" data-category="camp">
+                <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/474230020_1020469783231854_1777452585605615495_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHYlDLYhHlVmvICeWxn4_ZN3dW-AMw7q7nd1b4AzDurudid6Py-biwd5m5399kGCqlEQiaCYoi79Exf1vp5r3i_&_nc_ohc=E5zcbPdvvIQQ7kNvwHAlT2F&_nc_oc=AdktbjcjpRZwwT44d_bLYWbMsmfvYCjHn07ksJtNodjpDDcZq63kB3ROGaC0jcHuwC0&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=h7neNY6exYJ4jL9zatzm6A&oh=00_Afl1kQNkrIRnqLGBnRNoE5UOsu5UeZ554GFcciPXZFqhVQ&oe=693EBE77">
+            </div>
+
+            <div class="gallery-item" data-category="amenities">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/481051980_644772177944791_8410047644801883970_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHuHo83qPijY9V5wch6fjW5RV6R65kVBNpFXpHrmRUE2vmBPqIUbkdvQixMktFHJkV20FaiCeaYacyoBUwpHNHi&_nc_ohc=tqQ0lhGkfXEQ7kNvwEUL2KS&_nc_oc=AdnkWgWVii3_BjSSApOGXvyNcDHP6-6s4ITSc0gJDuLJmoYCvMdXIyq0jr70cN2GCS8&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=feO9yiHjrZWqs4s3HBeTzw&oh=00_Afnv9ro-aNGX-wlpduoRDJKC1HYvoe_r627rrxXOqq6_GQ&oe=693EC37F">
+            </div>
+
+            <div class="gallery-item" data-category="amenities">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/476349290_637112472044095_4371699916163272271_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGG80LZle2VrFtanrUlz84aU_D4EGpPPTdT8PgQak89NwVbd-_YEXcVgbwSoP-4OS613hmYOg6JTinmoBloNEQi&_nc_ohc=y-3EOlV8S5sQ7kNvwGcCVd5&_nc_oc=AdnO9StNAIRh-eAI_o8w0J09Yi-YdrvZnV3wTpkaQJ8f80F1YZSk1GtkvftP5_F7Yj8&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=zH4lU56IZ9pauXaFTszx6w&oh=00_Afm9wsr6wxe5JUnQNpb-TQS8SfID43gHBcAacREC8joUHw&oe=693EACFE">
+            </div>
+
+            <div class="gallery-item" data-category="drone">
+                <img src="https://i0.wp.com/metrocdodev.com/wp-content/uploads/2023/05/343198679_939025147217303_8120461504294819638_n.jpg?resize=1024%2C576&ssl=1">
+            </div>
+            <div class="gallery-item" data-category="drone">
+                <img src="https://secretforestph.com/assets/main/img/gallery/aerial/aerial-1.jpg">
+            </div>
+
+            <div class="gallery-item" data-category="falls">
+                <img src="https://scontent.fdvo1-2.fna.fbcdn.net/v/t39.30808-6/476222805_634049715683704_7592974718981262449_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeEHAsB3g4CpYlAGd-N-LOgwHxA0MI99r04fEDQwj32vThOz8gmSgJWyNYKiE_VFU1bY8ns4ER9mbtLVT0T8aWF1&_nc_ohc=0tRjxy_rWjwQ7kNvwFoOAli&_nc_oc=Adk7ljBWuoqGx7rhsrJwBsK3OBEEv_W7VDzZxYWSAIX5Qyczt-o9Eq5QAXu6RdfUdeg&_nc_zt=23&_nc_ht=scontent.fdvo1-2.fna&_nc_gid=RN6KPU2J-TWPUsM7-DoxlA&oh=00_Afla1HF8fkVrW_r6B2AtzEgUVvXMd_A8mKXzsz5YB_c8kA&oe=693EB19D">
+            </div>
+
+            <div class="gallery-item" data-category="falls">
+                <img src="https://scontent.fdvo1-1.fna.fbcdn.net/v/t39.30808-6/474101741_1019034130042086_1002785408501582422_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeF921aqLDdzIkfKhht_3vpZt1GgSxbpKGO3UaBLFukoYyJjznFpdFim0UghJj5dvGituHordIg1gm1PJS1q-3Wi&_nc_ohc=0GrPRmiN0JAQ7kNvwFeAq8_&_nc_oc=AdnG2q1fOooix4OtV2z5nnBbhYkK8XELdouZ4NFSyMx_qxZ8aRtK7h6A5kVFTPqCuIU&_nc_zt=23&_nc_ht=scontent.fdvo1-1.fna&_nc_gid=20PttZI_LceWA_zrCwU9gA&oh=00_AfnmgzW3cUN2wnvLPDS4IotB5EBTwjGEQYMjXTnPIoPt9w&oe=693EA98A">
+            </div>
+
+        </div>
+    </div>
+</section>
+    <footer>
+    <!-- Booking Section -->
+    <section id="booking" class="booking-section">
+        <div class="booking-content">
+            <h2>Book Now with Secret Forest</h2>
+            <form class="booking-form">
+                <label for="booking-date">Available Date</label>
+                <input type="date" id="booking-date" name="booking-date" placeholder="mm/dd/yyyy">
+                <button type="submit" class="search-button">Search Date</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; Copyright 2023 <strong>Secret Forest Campsite Resort</strong>. All Rights Reserved</p>
+            <p>Secret Forest's official business name is <strong>Siang Mountain Resort</strong>.</p>
+            <p>This site is developed and maintained by <a href="#" class="footer-link">Infinit Solutions</a>.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            
+            // Animate hamburger
+            const spans = hamburger.querySelectorAll('span');
+            if (navMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+    
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const spans = hamburger.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                
+                if (href === '#' || href === '#login') return;
+                
+                e.preventDefault();
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Gallery Filter Functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                // Get filter value
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Filter gallery items
+                galleryItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.classList.remove('hide');
+                    } else {
+                        const itemCategory = item.getAttribute('data-category');
+                        if (itemCategory === filterValue) {
+                            item.classList.remove('hide');
+                        } else {
+                            item.classList.add('hide');
+                        }
+                    }
+                });
+            });
+        });
+
+        // Navbar Background Change on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+
+        // Dropdown Menu for Mobile
+        const dropdownLinks = document.querySelectorAll('.dropdown > a');
+        dropdownLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    const dropdown = link.parentElement;
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Form Validation for Booking
+        const bookingForm = document.querySelector('.booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const dateInput = document.querySelector('#booking-date');
+                const selectedDate = new Date(dateInput.value);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                if (!dateInput.value) {
+                    alert('Please select a date for your booking.');
+                    return;
+                }
+                
+                if (selectedDate < today) {
+                    alert('Please select a future date.');
+                    return;
+                }
+                a
+                // If validation passes
+                alert('Booking request for ${dateInput.value} has been submitted!\n\nWe will contact you shortly to confirm your reservation.');
+                
+                // Reset form
+                bookingForm.reset();
+            });
+        }
+
+        console.log('Secret Forest Website Loaded Successfully!');
+
+        
+        
+    </script>
+    <!-- ===== WATER RIPPLE SCRIPT - ADD THIS BEFORE </body> ===== -->
+   <script>
+    const canvas = document.getElementById('rippleCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    const ripples = [];
+
+    class Ripple {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.radius = 0;
+            this.maxRadius = 120;
+            this.speed = 2.5;
+            this.opacity = 1;
+            this.lineWidth = 2;
+        }
+
+        update() {
+            this.radius += this.speed;
+            this.opacity -= 0.02;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(255, 255, 255, ${this.opacity})';
+            ctx.lineWidth = this.lineWidth;
+            ctx.stroke();
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+            ripples[i].update();
+            ripples[i].draw();
+
+            if (ripples[i].radius > ripples[i].maxRadius || ripples[i].opacity <= 0) {
+                ripples.splice(i, 1);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    // Ripple on mouse move
+    window.addEventListener('mousemove', (e) => {
+        ripples.push(new Ripple(e.clientX, e.clientY));
+    });
+
+    animate();
+</script>
+</body>
+</html>
